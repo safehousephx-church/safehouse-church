@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report a Salvation | Safe House Church</title>
+  <meta name="description" content="For Safe House Church soul winners: report a salvation so our team can follow up with the new believer.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--gold:#C7922C;--deep-gold:#B07A1F;--light-gold:#D6A54A;--charcoal:#4A4A4A;--light-gray:#B7B7B7;--off-white:#F8F8F8;--dark:#1C1C1C}
+    body{font-family:'Open Sans',sans-serif;color:var(--charcoal);background:#fff;overflow-x:hidden}
+    nav{position:sticky;top:0;z-index:100;background:rgba(28,28,28,0.97);padding:0 60px;display:flex;align-items:center;justify-content:space-between;height:78px;border-bottom:1px solid rgba(199,146,44,0.2)}
+    nav img{height:52px;width:auto;display:block}
+    .nav-back{color:#fff;text-decoration:none;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase}
+    .nav-back:hover{color:var(--light-gold)}
+    .hero{background:var(--dark);padding:90px 80px 100px;text-align:center}
+    .hero-inner{max-width:820px;margin:0 auto}
+    .eyebrow{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--light-gold);display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:18px}
+    .eyebrow::before,.eyebrow::after{content:'';width:30px;height:2px;background:var(--light-gold)}
+    h1{font-family:'Montserrat',sans-serif;font-size:clamp(32px,4.4vw,54px);font-weight:900;color:#fff;line-height:1.04;text-transform:uppercase;letter-spacing:-0.5px;margin-bottom:22px}
+    h1 em{font-style:normal;color:var(--light-gold)}
+    .lead{color:rgba(255,255,255,0.75);font-size:17px;line-height:1.75;max-width:640px;margin:0 auto}
+    .sec{padding:90px 80px}
+    .sec.alt{background:var(--off-white)}
+    .wrap{max-width:1100px;margin:0 auto}
+    .narrow{max-width:760px;margin:0 auto}
+    .sec-eyebrow{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:16px}
+    .sec-eyebrow::before{content:'';width:30px;height:2px;background:var(--gold)}
+    h2{font-family:'Montserrat',sans-serif;font-size:clamp(26px,3.4vw,42px);font-weight:900;text-transform:uppercase;color:var(--dark);line-height:1.08;margin-bottom:28px}
+    h2 em{font-style:normal;color:var(--gold)}
+    .body{font-size:16px;line-height:1.8;margin-bottom:18px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{background:#fff;padding:36px 30px;border-bottom:3px solid var(--gold);border-radius:2px}
+    .sec:not(.alt) .card{background:var(--off-white)}
+    .card .num{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:800;color:var(--gold);letter-spacing:2px;margin-bottom:10px}
+    .card h3{font-family:'Montserrat',sans-serif;font-size:17px;font-weight:800;text-transform:uppercase;color:var(--dark);margin-bottom:12px;letter-spacing:.5px;line-height:1.3}
+    .card p{font-size:15px;line-height:1.7}
+    .card .ref{display:block;margin-top:12px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold)}
+    .btn{display:inline-block;background:var(--gold);color:#fff;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;text-decoration:none;padding:18px 38px;border:none;border-radius:3px;cursor:pointer;transition:background .2s}
+    .btn:hover{background:var(--deep-gold)}
+    .btn:disabled{opacity:.7;cursor:wait}
+    .btn-outline{display:inline-block;border:2px solid var(--gold);color:var(--gold);background:transparent;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;text-decoration:none;padding:16px 34px;border-radius:3px;cursor:pointer}
+    .btn-outline:hover{background:var(--gold);color:#fff}
+    .btn-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+    .form{background:#fff;border-radius:6px;padding:34px;border:1px solid #ECECEC;box-shadow:0 20px 50px rgba(0,0,0,0.06)}
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .field{display:flex;flex-direction:column;margin-bottom:16px}
+    .field label{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px;color:var(--dark)}
+    .field input,.field textarea,.field select{border:1px solid #DADADA;border-radius:3px;padding:13px 15px;font-family:'Open Sans',sans-serif;font-size:16px;color:var(--dark);outline:none;background:#fff}
+    .field textarea{min-height:110px;resize:vertical}
+    .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(199,146,44,0.15)}
+    .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;margin-bottom:18px}
+    .check input{margin-top:4px;accent-color:var(--gold);width:18px;height:18px;flex-shrink:0}
+    .fine{font-size:13px;color:#8a8a8a;margin-top:12px;line-height:1.5}
+    .hp{position:absolute;left:-9999px}
+    .success{display:none;text-align:center;padding:20px 6px}
+    .success.show{display:block}
+    .success h3{font-family:'Montserrat',sans-serif;font-size:22px;font-weight:900;text-transform:uppercase;color:var(--dark);margin:10px 0 12px}
+    .success p{font-size:16px;line-height:1.7;margin-bottom:22px}
+    .quote{background:var(--gold);padding:70px 80px;text-align:center}
+    .quote p{font-family:'Montserrat',sans-serif;font-size:clamp(20px,2.6vw,30px);font-weight:800;color:#fff;max-width:860px;margin:0 auto 16px;line-height:1.3}
+    .quote span{color:rgba(255,255,255,0.88);font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+    .placeholder{background:repeating-linear-gradient(45deg,#F1EDE4,#F1EDE4 12px,#F7F4EE 12px,#F7F4EE 24px);border:2px dashed rgba(199,146,44,0.55);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#8a7a5a;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:20px}
+    .placeholder small{display:block;margin-top:8px;font-family:'Open Sans',sans-serif;font-size:12px;font-weight:400;letter-spacing:0;text-transform:none}
+    .video{aspect-ratio:16/9;width:100%}
+    .next{background:var(--dark);padding:80px;color:#fff}
+    .next-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:220px 1fr;gap:50px;align-items:center}
+    .next-grid img{width:100%;border-radius:4px;box-shadow:0 24px 60px rgba(0,0,0,0.5);display:block}
+    .next h2{color:#fff;margin-bottom:16px}
+    .next h2 em{color:var(--light-gold)}
+    .next p{color:rgba(255,255,255,0.75);font-size:16px;line-height:1.75;margin-bottom:26px}
+    .next .sec-eyebrow{color:var(--light-gold)}
+    .next .sec-eyebrow::before{background:var(--light-gold)}
+    footer{background:#0F0F0F;padding:40px 24px;text-align:center}
+    footer p{color:rgba(255,255,255,0.4);font-size:13px;line-height:1.9}
+    footer a{color:var(--light-gold);text-decoration:none}
+    @media(max-width:900px){
+      nav{padding:0 24px}
+      .hero{padding:56px 24px 64px}
+      .sec{padding:60px 24px}.quote{padding:56px 24px}.next{padding:60px 24px}
+      .cards{grid-template-columns:1fr}
+      .row2{grid-template-columns:1fr}
+      .form{padding:24px}
+      .next-grid{grid-template-columns:1fr;gap:30px}
+      .next-grid img{max-width:200px;margin:0 auto}
+    }
+    .goal{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+    .goal div{font-family:'Montserrat',sans-serif;color:#fff;text-align:center}
+    .goal strong{display:block;font-size:40px;font-weight:900;color:var(--light-gold);line-height:1}
+    .goal span{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.6)}
+    .tip{font-size:14px;line-height:1.7;background:var(--off-white);border-left:3px solid var(--gold);padding:16px 20px;margin-bottom:26px}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html"><img src="images/logo.png" alt="Safe House Church"></a>
+  <a href="index.html" class="nav-back">← Back to Home</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">For Soul Winners</div>
+    <h1>Report a <em>Salvation</em></h1>
+    <p class="lead">Did someone say yes to Jesus? Praise God! Report it here so our team can follow up with the new believer within 48 hours and help them take their next steps.</p>
+    <div class="goal">
+      <div><strong>1,000</strong><span>Souls in 2027</span></div>
+      <div><strong>48 hrs</strong><span>Follow-up</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="narrow">
+    <div class="sec-eyebrow">Salvation Report</div>
+    <h2>Tell Us <em>Who Said Yes</em></h2>
+    <p class="tip">Only share a new believer's phone or email if they gave you permission. Point them to <a href="begin-again.html" style="color:var(--deep-gold)">safehousechurch.org/begin-again</a> for their free Begin Again guide.</p>
+    <form class="form" id="reportForm" onsubmit="event.preventDefault();sendForm('reportForm','reportSuccess')">
+      <input type="hidden" name="access_key" value="6bed73ba-c167-48c7-a226-7c510de01ce5">
+      <input type="hidden" name="subject" value="Salvation Report – Safe House Church">
+      <input type="hidden" name="from_name" value="Safe House Church Website">
+      <input type="hidden" name="form_type" value="Salvation report (soul winner)">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+      <div class="row2">
+        <div class="field"><label for="r_date">Date of Salvation *</label><input id="r_date" type="date" name="salvation_date" required></div>
+        <div class="field"><label for="r_name">New Believer's Name *</label><input id="r_name" name="new_believer_name" required></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="r_phone">New Believer's Phone</label><input id="r_phone" type="tel" name="new_believer_phone"></div>
+        <div class="field"><label for="r_email">New Believer's Email</label><input id="r_email" type="email" name="new_believer_email"></div>
+      </div>
+      <label class="check"><input type="checkbox" name="contact_permission" value="Yes, they gave permission to be contacted"><span>The new believer gave permission for Safe House Church to contact them.</span></label>
+      <div class="row2">
+        <div class="field"><label for="r_winner">Your Name (Soul Winner) *</label><input id="r_winner" name="soul_winner_name" autocomplete="name" required></div>
+        <div class="field"><label for="r_location">Location *</label><input id="r_location" name="location" placeholder="Where did this happen?" required></div>
+      </div>
+      <div class="field"><label for="r_notes">Notes (optional)</label><textarea id="r_notes" name="message" placeholder="Prayer needs, best time to call, anything that helps follow-up"></textarea></div>
+      <button type="submit" class="btn" style="width:100%">Submit Salvation Report</button>
+    </form>
+    <div class="form success" id="reportSuccess">
+      <h3>Report Received!</h3>
+      <p>Thank you for sharing the Gospel. Heaven is rejoicing, and our team will follow up. Keep going, soul winner!</p>
+      <a href="report-salvation.html" class="btn">Report Another Salvation</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Safe House Church · 4700 N 51st Ave, Suite 1, Phoenix, AZ<br>
+  <a href="index.html">safehousechurch.org</a> · <a href="salvation.html">Say Yes to Jesus</a> · <a href="share.html">Share Hub</a></p>
+</footer>
+
+<script>
+  // Sends a form to Web3Forms (the same form service the rest of the site uses),
+  // then swaps the form for its thank-you message.
+  async function sendForm(formId, successId) {
+    var form = document.getElementById(formId);
+    if (!form.reportValidity()) return;
+    if (form.botcheck && form.botcheck.checked) return; // spam bot
+    var btn = form.querySelector('button[type=submit]');
+    var label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    var data = {};
+    new FormData(form).forEach(function (v, k) { if (k !== 'botcheck' && String(v).trim()) data[k] = String(v).trim(); });
+    try {
+      var res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      var json = await res.json();
+      if (!json.success) throw new Error('not sent');
+      form.style.display = 'none';
+      document.getElementById(successId).classList.add('show');
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = 'Something went wrong. Please try again.';
+      setTimeout(function () { btn.textContent = label; }, 4000);
+    }
+  }
+  // Default the date to today (local time).
+  (function () { var d = new Date(); var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    document.getElementById('r_date').value = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); })();
+</script>
+</body>
+</html>
