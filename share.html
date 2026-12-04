@@ -98,6 +98,11 @@
     .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
     .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
     .square{aspect-ratio:1/1}
+    .gfx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:start}
+    .gfx{margin:0;text-align:center}
+    .gfx img{width:100%;height:auto;display:block;border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,0.10)}
+    .gfx-dl{display:inline-block;margin-top:10px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#A97A22;text-decoration:none;border-bottom:2px solid rgba(199,146,44,0.5);padding-bottom:2px}
+    @media(max-width:900px){.gfx-grid{grid-template-columns:repeat(2,1fr);gap:14px}}
     .caption{background:#fff;border:1px solid #ECECEC;border-left:3px solid var(--gold);border-radius:2px;padding:24px 26px;margin-bottom:16px;display:flex;gap:20px;align-items:center;justify-content:space-between}
     .caption p{font-size:16px;line-height:1.7;color:var(--dark)}
     .copy{flex-shrink:0;background:var(--gold);color:#fff;border:none;border-radius:3px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:12px 18px;cursor:pointer;min-width:92px}
@@ -146,12 +151,18 @@
     <div class="sec-eyebrow">Social Graphics</div>
     <h2>Post a <em>Graphic</em></h2>
     <p class="body">Save a graphic to your phone and post it on your story or feed. Tag @SafeHousePHX.</p>
-    <!-- GRAPHICS: replace each placeholder with an image, e.g.
-         <a href="images/share/graphic-1.jpg" download><img src="images/share/graphic-1.jpg" alt="..." style="width:100%;border-radius:4px"></a> -->
-    <div class="grid3">
-      <div class="placeholder square">Graphic 1<small>Add image to images/share/</small></div>
-      <div class="placeholder square">Graphic 2<small>Add image to images/share/</small></div>
-      <div class="placeholder square">Graphic 3<small>Add image to images/share/</small></div>
+    <p class="body" style="font-size:14px">On a phone, tap a graphic, then press and hold it to save it to your photos.</p>
+    <div class="gfx-grid">
+      <figure class="gfx"><a href="images/share/god-loves-you.jpg" target="_blank" rel="noopener"><img src="images/share/god-loves-you.jpg" alt="God Loves You. And He has a wonderful purpose for your life. Scan to learn more." loading="lazy" width="1080" height="1080"></a><a class="gfx-dl" href="images/share/god-loves-you.jpg" download="safe-house-god-loves-you.jpg">Download</a></figure>
+      <figure class="gfx"><a href="images/share/youre-invited.jpg" target="_blank" rel="noopener"><img src="images/share/youre-invited.jpg" alt="You're Invited! There's a seat saved for you. Sundays, Suite 1, 4700 N 51st Ave, Phoenix." loading="lazy" width="1080" height="1080"></a><a class="gfx-dl" href="images/share/youre-invited.jpg" download="safe-house-youre-invited.jpg">Download</a></figure>
+      <figure class="gfx"><a href="images/share/can-i-pray-for-you.jpg" target="_blank" rel="noopener"><img src="images/share/can-i-pray-for-you.jpg" alt="Can I pray for you? Comment or send me a message." loading="lazy" width="1080" height="1080"></a><a class="gfx-dl" href="images/share/can-i-pray-for-you.jpg" download="safe-house-can-i-pray-for-you.jpg">Download</a></figure>
+      <figure class="gfx"><a href="images/share/john-3-16.jpg" target="_blank" rel="noopener"><img src="images/share/john-3-16.jpg" alt="John 3:16: For God so loved the world, that he gave his only begotten Son." loading="lazy" width="1080" height="1080"></a><a class="gfx-dl" href="images/share/john-3-16.jpg" download="safe-house-john-3-16.jpg">Download</a></figure>
+      <figure class="gfx"><a href="images/share/romans-10-13.jpg" target="_blank" rel="noopener"><img src="images/share/romans-10-13.jpg" alt="Romans 10:13: For whosoever shall call upon the name of the Lord shall be saved." loading="lazy" width="1080" height="1080"></a><a class="gfx-dl" href="images/share/romans-10-13.jpg" download="safe-house-romans-10-13.jpg">Download</a></figure>
+      <figure class="gfx"><a href="images/share/romans-6-23.jpg" target="_blank" rel="noopener"><img src="images/share/romans-6-23.jpg" alt="Romans 6:23: The gift of God is eternal life through Jesus Christ our Lord." loading="lazy" width="1080" height="1080"></a><a class="gfx-dl" href="images/share/romans-6-23.jpg" download="safe-house-romans-6-23.jpg">Download</a></figure>
+      <figure class="gfx"><a href="images/share/2-corinthians-5-17.jpg" target="_blank" rel="noopener"><img src="images/share/2-corinthians-5-17.jpg" alt="2 Corinthians 5:17: If any man be in Christ, he is a new creature." loading="lazy" width="1080" height="1080"></a><a class="gfx-dl" href="images/share/2-corinthians-5-17.jpg" download="safe-house-2-corinthians-5-17.jpg">Download</a></figure>
+      <figure class="gfx"><a href="images/share/greatest-gift.jpg" target="_blank" rel="noopener"><img src="images/share/greatest-gift.jpg" alt="The greatest gift you will ever receive is the gift of salvation. Pastor Matthew Hughes." loading="lazy" width="1080" height="1080"></a><a class="gfx-dl" href="images/share/greatest-gift.jpg" download="safe-house-greatest-gift.jpg">Download</a></figure>
+      <figure class="gfx"><a href="images/share/watch-with-me.jpg" target="_blank" rel="noopener"><img src="images/share/watch-with-me.jpg" alt="Watch With Me: join Safe House Church live this Sunday." loading="lazy" width="1080" height="1080"></a><a class="gfx-dl" href="images/share/watch-with-me.jpg" download="safe-house-watch-with-me.jpg">Download</a></figure>
+      <figure class="gfx"><a href="images/share/begin-again.jpg" target="_blank" rel="noopener"><img src="images/share/begin-again.jpg" alt="Just gave your life to Jesus? Begin Again: get our free guide for new believers." loading="lazy" width="1080" height="1350"></a><a class="gfx-dl" href="images/share/begin-again.jpg" download="safe-house-begin-again.jpg">Download</a></figure>
     </div>
   </div>
 </section>
