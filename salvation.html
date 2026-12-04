@@ -179,7 +179,7 @@
     <div class="sec-eyebrow">Did You Pray?</div>
     <h2>Tell Us <em>You Said Yes</em></h2>
     <p class="body">Heaven is rejoicing, and so are we! Let us know you prayed so Pastor Matthew and our team can pray for you and help you take your next steps.</p>
-    <form class="form" id="salvationForm" onsubmit="event.preventDefault();sendForm('salvationForm','salvationSuccess')">
+    <form class="form" id="salvationForm" onsubmit="event.preventDefault();sendForm('salvationForm','salvationSuccess',function(f){addToKit(f.email.value.trim(),f.first_name.value.trim())})">
       <input type="hidden" name="access_key" value="6bed73ba-c167-48c7-a226-7c510de01ce5">
       <input type="hidden" name="subject" value="I Prayed the Prayer – New Salvation (Website)">
       <input type="hidden" name="from_name" value="Safe House Church Website">
@@ -196,7 +196,7 @@
       <div class="field"><label for="s_note">Anything you'd like to share? (optional)</label><textarea id="s_note" name="message" placeholder="How can we pray for you?"></textarea></div>
       <label class="check"><input type="checkbox" name="contact_ok" value="Yes, please contact me"><span>Yes, someone from Safe House Church may contact me to pray with me and help me take my next steps.</span></label>
       <button type="submit" class="btn" style="width:100%">I Prayed This Prayer</button>
-      <p class="fine">Your information stays with Safe House Church. We'll never share it.</p>
+      <p class="fine">If you share your email, we'll send you the free Begin Again guide and a few short emails from Pastor Matthew to help you grow. Unsubscribe anytime. We'll never share your information.</p>
     </form>
     <div class="form success" id="salvationSuccess">
       <h3>Welcome to the Family!</h3>
@@ -227,9 +227,22 @@
 </footer>
 
 <script>
+  // Add a new believer to Kit: the Begin Again form (sends them the guide and
+  // Pastor Matthew's follow-up emails) with the "New Believer" tag.
+  function addToKit(email, firstName) {
+    if (!email) return;
+    try {
+      var d = new FormData();
+      d.append('email_address', email);
+      if (firstName) d.append('fields[first_name]', firstName);
+      d.append('tags[]', '26887887');
+      fetch('https://app.kit.com/forms/10195904/subscriptions', { method: 'POST', mode: 'no-cors', body: d }).catch(function () {});
+    } catch (e) {}
+  }
+
   // Sends a form to Web3Forms (the same form service the rest of the site uses),
   // then swaps the form for its thank-you message.
-  async function sendForm(formId, successId) {
+  async function sendForm(formId, successId, onSent) {
     var form = document.getElementById(formId);
     if (!form.reportValidity()) return;
     if (form.botcheck && form.botcheck.checked) return; // spam bot
@@ -247,6 +260,7 @@
       });
       var json = await res.json();
       if (!json.success) throw new Error('not sent');
+      if (onSent) onSent(form);
       form.style.display = 'none';
       document.getElementById(successId).classList.add('show');
     } catch (err) {
