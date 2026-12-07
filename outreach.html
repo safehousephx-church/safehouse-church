@@ -428,6 +428,36 @@
     if(!m.contains(e.target)&&!h.contains(e.target))m.classList.remove('open');
   });
 
+
+  // Send a copy of a website signup straight to Kit (no Zapier).
+  // Posts to the Kit form's public endpoint and applies a tag; never blocks the visitor.
+  var KIT_ROUTES = {
+    visit: { form: 9498256, tag: '22654304', source: 'Website - Plan Your Visit' },
+    join:  { form: 9408889, tag: '22654307', source: 'Website - Join / Membership' },
+    serve: { form: 9561589, tag: '22654309', source: 'Website - Serve (House of Compassion)' }
+  };
+  function sendToKit(kind, data) {
+    var route = KIT_ROUTES[kind];
+    if (!route || !data || !data.email) return;
+    try {
+      var skip = { access_key: 1, botcheck: 1, subject: 1, from_name: 1, email: 1, first_name: 1, phone: 1 };
+      var notes = [];
+      if (data.last_name) notes.push('Last name: ' + data.last_name);
+      Object.keys(data).forEach(function (k) {
+        if (!skip[k] && k !== 'last_name' && data[k]) notes.push(k.replace(/[_-]/g, ' ') + ': ' + data[k]);
+      });
+      var d = new FormData();
+      d.append('email_address', data.email);
+      if (data.first_name) d.append('fields[first_name]', data.first_name);
+      if (data.phone) d.append('fields[phone_number]', data.phone);
+      if (data.party_size) d.append('fields[who_s_coming]', data.party_size);
+      d.append('fields[lead_source]', route.source);
+      d.append('fields[lead_platform]', 'Website');
+      if (notes.length) d.append('fields[message]', notes.join(' | '));
+      d.append('tags[]', route.tag);
+      fetch('https://app.kit.com/forms/' + route.form + '/subscriptions', { method: 'POST', mode: 'no-cors', body: d }).catch(function () {});
+    } catch (e) {}
+  }
   async function submitForm(formId, successId) {
     const formEl = document.getElementById(formId);
     const required = formEl.querySelectorAll('[required]');
@@ -469,16 +499,7 @@
       data['areas_of_interest'] = data['areas_of_interest'].join(', ');
     }
 
-    try {
-      const zapierData = Object.assign({}, data, { form_type: formId.replace('-form', ''), page_source: 'outreach' });
-      delete zapierData.access_key;
-      delete zapierData.botcheck;
-      fetch('https://hooks.zapier.com/hooks/catch/28610698/4tkx4vv/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain' },
-        body: JSON.stringify(zapierData)
-      }).catch(function(){});
-    } catch (e) {}
+    sendToKit(formId.replace('-form', ''), data);
 
     try {
       const res = await fetch('https://api.web3forms.com/submit', {
