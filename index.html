@@ -755,12 +755,8 @@
       var d = new FormData();
       d.append('email_address', data.email);
       if (data.first_name) d.append('fields[first_name]', data.first_name);
-      if (data.phone) d.append('fields[phone_number]', data.phone);
-      if (data.party_size) d.append('fields[who_s_coming]', data.party_size);
-      d.append('fields[lead_source]', route.source);
-      d.append('fields[lead_platform]', 'Website');
-      if (notes.length) d.append('fields[message]', notes.join(' | '));
       d.append('tags[]', route.tag);
+      // Only send fields Kit's form itself has; Kit silently drops signups with extra fields.
       fetch('https://app.kit.com/forms/' + route.form + '/subscriptions', { method: 'POST', mode: 'no-cors', body: d }).catch(function () {});
     } catch (e) {}
   }
