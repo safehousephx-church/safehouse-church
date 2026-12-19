@@ -448,7 +448,9 @@
       });
       var d = new FormData();
       d.append('email_address', data.email);
-      if (data.first_name) d.append('fields[first_name]', data.first_name);
+      // Kit's forms require these boxes; a signup missing any of them is silently dropped.
+      d.append('fields[first_name]', data.first_name || 'Friend');
+      d.append('fields[lead_platform]', data.last_name || 'Website');
       d.append('tags[]', route.tag);
       // Only send fields Kit's form itself has; Kit silently drops signups with extra fields.
       fetch('https://app.kit.com/forms/' + route.form + '/subscriptions', { method: 'POST', mode: 'no-cors', body: d }).catch(function () {});
