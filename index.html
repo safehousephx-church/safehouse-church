@@ -737,7 +737,8 @@
   var KIT_ROUTES = {
     visit: { form: 9498256, tag: '22654304', source: 'Website - Plan Your Visit' },
     join:  { form: 9408889, tag: '22654307', source: 'Website - Join / Membership' },
-    serve: { form: 9561589, tag: '22654309', source: 'Website - Serve (House of Compassion)' }
+    serve: { form: 9561589, tag: '22654309', source: 'Website - Serve (House of Compassion)' },
+    prayer: { form: 9561589, tag: '22654310', source: 'Website - Prayer Request', private: true }
   };
   function sendToKit(kind, data) {
     var route = KIT_ROUTES[kind];
@@ -747,6 +748,8 @@
       var notes = [];
       if (data.last_name) notes.push('Last name: ' + data.last_name);
       Object.keys(data).forEach(function (k) {
+        // The prayer itself stays in the email to the prayer team only, never in Kit.
+        if (route.private && (k === 'message' || k === 'confidential')) return;
         if (!skip[k] && k !== 'last_name' && data[k]) notes.push(k.replace(/[_-]/g, ' ') + ': ' + data[k]);
       });
       var d = new FormData();
@@ -804,7 +807,7 @@
       data['areas_of_interest'] = data['areas_of_interest'].join(', ');
     }
 
-    // Copy visit and join signups into Kit. Prayer requests stay email-only.
+    // Copy visit, join, serve and prayer signups into Kit (prayer text itself is not sent).
     sendToKit(formId.replace('-form', ''), data);
 
     try {
