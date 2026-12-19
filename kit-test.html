@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><head><meta name="robots" content="noindex"><title>kit test</title></head><body><p id="s">sending...</p><script>
+function send(tag, build){var d=new FormData();build(d);d.append('email_address','connect+kv'+tag+'@safehousechurch.org');
+return fetch('https://app.kit.com/forms/9561589/subscriptions',{method:'POST',mode:'no-cors',body:d}).then(()=>tag+' ok',e=>tag+' err '+e);}
+Promise.all([
+ send('a',d=>{d.append('fields[first_name]','TESTA');}),
+ send('b',d=>{d.append('fields[first_name]','TESTB');d.append('tags[]','22654310');}),
+ send('c',d=>{d.append('fields[first_name]','TESTC');d.append('fields[lead_platform]','Website');d.append('tags[]','22654310');}),
+ send('d',d=>{d.append('fields[first_name]','TESTD');d.append('fields[lead_source]','Website - Prayer Request');d.append('fields[lead_platform]','Website');d.append('tags[]','22654310');}),
+ send('e',d=>{d.append('fields[first_name]','TESTE');d.append('fields[lead_source]','Website - Prayer Request');d.append('fields[lead_platform]','Website');d.append('fields[message]','request type: General Prayer');d.append('tags[]','22654310');})
+]).then(r=>{document.getElementById('s').textContent=r.join(' | ');});
+</script></body></html>
