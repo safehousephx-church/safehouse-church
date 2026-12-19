@@ -126,6 +126,8 @@
       .invite{padding:34px 22px}
       .resource{flex-direction:column;text-align:center}
     }
+    [hidden]{display:none !important}
+    #videos[hidden] + #captions{border-top:1px solid #E6E6E6}
   </style>
 </head>
 <body>
@@ -141,7 +143,7 @@
     <h1>Share <em>Hub</em></h1>
     <p class="lead">Everything you need to share the love of Jesus online and invite someone to church. Download a graphic, copy a caption, send the invite, and point people to Jesus.</p>
     <div class="jump">
-      <a href="#graphics">Graphics</a><a href="#videos">Videos</a><a href="#captions">Captions</a><a href="#invite">Digital Invite</a><a href="#qr">QR Code</a><a href="#new-believers">New Believers</a>
+      <a href="#graphics">Graphics</a><a href="#videos" hidden>Videos</a><a href="#captions">Captions</a><a href="#invite">Digital Invite</a><a href="#qr">QR Code</a><a href="#new-believers">New Believers</a>
     </div>
   </div>
 </section>
@@ -167,7 +169,8 @@
   </div>
 </section>
 
-<section class="sec" id="videos">
+<!-- Hidden until the salvation videos are filmed: delete the word "hidden" here and on the Videos link in the jump menu once the YouTube embeds replace the placeholders. -->
+<section class="sec" id="videos" hidden>
   <div class="wrap">
     <div class="sec-eyebrow">Salvation Videos</div>
     <h2>Share a <em>Video</em></h2>
